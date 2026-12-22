@@ -1,7 +1,7 @@
-import http from 'node:http';
-import { createApp } from './app.js';
-import { connectDatabase, disconnectDatabase } from './config/database.js';
-import { env } from './config/env.js';
+import http from "node:http";
+import { createApp } from "./app.js";
+import { connectDatabase, disconnectDatabase } from "./config/database.js";
+import { env } from "./config/env.js";
 
 /**
  * Start the HTTP server and connect to MongoDB Atlas.
@@ -34,8 +34,8 @@ const startServer = async () => {
     });
   };
 
-  process.on('SIGINT', () => void shutdown('SIGINT'));
-  process.on('SIGTERM', () => void shutdown('SIGTERM'));
+  process.on("SIGINT", () => void shutdown("SIGINT"));
+  process.on("SIGTERM", () => void shutdown("SIGTERM"));
 };
 
 void startServer();

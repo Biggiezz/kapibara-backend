@@ -1,6 +1,6 @@
-import { ZodError } from 'zod';
-import { env } from '../config/env.js';
-import { ApiError } from '../utils/ApiError.js';
+import { ZodError } from "zod";
+import { env } from "../config/env.js";
+import { ApiError } from "../utils/ApiError.js";
 
 /**
  * Global error handling middleware.
@@ -12,7 +12,7 @@ import { ApiError } from '../utils/ApiError.js';
  */
 export const errorMiddleware = (err, _req, res, _next) => {
   let statusCode = 500;
-  let message = 'Internal Server Error';
+  let message = "Internal Server Error";
   /** @type {import('../utils/ApiError.js').ApiErrorDetail[]} */
   let errors = [];
 
@@ -22,20 +22,21 @@ export const errorMiddleware = (err, _req, res, _next) => {
     errors = err.errors;
   } else if (err instanceof ZodError) {
     statusCode = 422;
-    message = 'Validation failed';
+    message = "Validation failed";
     errors = err.issues.map((issue) => ({
-      field: issue.path.join('.'),
+      field: issue.path.join("."),
       message: issue.message,
     }));
-  } else if (err instanceof SyntaxError && 'body' in err) {
+  } else if (err instanceof SyntaxError && "body" in err) {
     statusCode = 400;
-    message = 'Invalid JSON payload';
+    message = "Invalid JSON payload";
   } else if (err instanceof Error) {
-    message = env.NODE_ENV === 'production' ? 'Internal Server Error' : err.message;
+    message =
+      env.NODE_ENV === "production" ? "Internal Server Error" : err.message;
   }
 
-  if (env.NODE_ENV !== 'production') {
-    console.error('❌ Error:', err);
+  if (env.NODE_ENV !== "production") {
+    console.error("❌ Error:", err);
   }
 
   res.status(statusCode).json({
