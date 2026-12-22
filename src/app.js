@@ -32,6 +32,10 @@ export const createApp = () => {
 
   setupSwagger(app);
 
+  app.get('/', (_req, res) => {
+    res.redirect('/api-docs');
+  });
+
   app.use('/api/v1/health', healthRoutes);
 
   app.use(notFoundMiddleware);
