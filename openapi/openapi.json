@@ -1,0 +1,92 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Kapibara Backend API",
+    "version": "1.0.0",
+    "description": "RESTful API for Kapibara – Social Map Network"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "development server"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "message": {
+            "type": "string",
+            "example": "Kapibara Backend is running"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "server": {
+                "type": "string",
+                "example": "healthy"
+              },
+              "database": {
+                "type": "string",
+                "enum": [
+                  "connected",
+                  "disconnected",
+                  "connecting",
+                  "disconnecting"
+                ],
+                "example": "connected"
+              }
+            },
+            "required": [
+              "server",
+              "database"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "data"
+        ]
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Check server and database health",
+        "responses": {
+          "200": {
+            "description": "Server and database are healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Server is running but database is not connected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
