@@ -39,7 +39,15 @@ const loadOpenApiSpec = () => {
 export const setupSwagger = (app) => {
   const { rawYaml, spec } = loadOpenApiSpec();
 
-  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(spec));
+  const swaggerUiOptions = {
+    customCssUrl: 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css',
+    customJs: [
+      'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js',
+      'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-standalone-preset.js',
+    ],
+  };
+
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(spec, swaggerUiOptions));
 
   app.get('/openapi.json', (_req, res) => {
     res.setHeader('Content-Type', 'application/json');

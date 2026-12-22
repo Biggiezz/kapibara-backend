@@ -15,7 +15,11 @@ import healthRoutes from './modules/health/health.routes.js';
 export const createApp = () => {
   const app = express();
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: false,
+    })
+  );
   app.use(
     cors({
       origin: env.CLIENT_URL,
